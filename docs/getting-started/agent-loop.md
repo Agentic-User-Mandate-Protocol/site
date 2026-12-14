@@ -94,7 +94,7 @@ Call `evaluate_action` before:
   details;
 - MCP tool calls that change external state or expose private context;
 - UCP checkout, cart, or order transitions;
-- AP2 intent, cart, or payment mandate handoff;
+- AP2 Checkout or Payment Mandate handoff, open or closed;
 - any disclosure derived from protected mandate fields;
 - any step that consumes budget, creates liability, or changes user-facing
   obligations.

@@ -8,6 +8,9 @@ enterprise adoption needs a larger surface.
 - Draft v0.1 specification.
 - JSON Schemas for mandate, profile, action evaluation, and evidence events.
 - MCP, A2A, and UCP/AP2 binding drafts.
+- AP2 0.2 Checkout and Payment Mandate handoff, with conformance cases.
+- Budget reset intervals with spending history, separate item and shipping
+  caps, and recipient-scoped disclosure rules.
 - Native Go conformance runner.
 - Python conformance parity runner.
 - Evidence conformance cases for mandate matching, retention, and private-field
@@ -41,6 +44,5 @@ enterprise adoption needs a larger surface.
 
 - Align A2A extension URI with final public domain.
 - Publish UCP metadata extension examples.
-- Publish AP2 boundary examples for intent, cart, and payment mandates.
 - Add MCP Inspector walkthrough for `aump.evaluate_action`.
 - Add conformance badges for third-party implementations.

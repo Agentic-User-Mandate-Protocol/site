@@ -59,7 +59,7 @@ flowchart LR
   runtime --> mcp[MCP tools]
   runtime --> a2a[A2A agents]
   runtime --> ucp[UCP commerce]
-  runtime --> ap2[AP2 payment]
+  runtime --> ap2[AP2 Checkout and Payment Mandates]
   runtime --> evidence[Evidence log]
 ```
 
@@ -68,7 +68,7 @@ flowchart LR
 | Area | Status | Repository |
 | --- | --- | --- |
 | Specification | Draft v0.1 with mandate, profile, action-evaluation, and evidence-event schemas | [spec](https://github.com/Agentic-User-Mandate-Protocol/spec) |
-| Conformance | Native Go runner plus Python parity runner, 29 fixture cases | [conformance](https://github.com/Agentic-User-Mandate-Protocol/conformance) |
+| Conformance | Native Go runner plus Python parity runner, 56 fixture cases | [conformance](https://github.com/Agentic-User-Mandate-Protocol/conformance) |
 | Python SDK | Schema validation, policy evaluation, canonical evidence events, evidence semantics, bridge helpers, runtime | [aump-py](https://github.com/Agentic-User-Mandate-Protocol/aump-py) |
 | TypeScript SDK | Schema validation, policy evaluation, evidence-event schema and semantic validation, bridge helpers | [aump-js](https://github.com/Agentic-User-Mandate-Protocol/aump-js) |
 | Examples | Deterministic marketplace proof over conformance fixtures | [examples](https://github.com/Agentic-User-Mandate-Protocol/examples) |
