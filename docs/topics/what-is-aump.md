@@ -16,7 +16,8 @@ Modern agentic protocols cover critical infrastructure:
 - A2A standardizes agent discovery and agent-to-agent communication.
 - UCP standardizes commerce capabilities, checkout, cart, catalog, and order
   surfaces.
-- AP2 standardizes payment authorization and payment evidence.
+- AP2 standardizes payment authorization and payment evidence through
+  Checkout and Payment Mandates.
 
 Those layers do not fully answer the representation question: what authority did
 the user give this agent before it acted?
@@ -33,7 +34,7 @@ effects. Examples include:
 - revealing a private preference or reservation price;
 - accepting a deal;
 - creating a checkout cart;
-- creating or handing off an AP2 payment mandate;
+- creating or handing off an AP2 Checkout or Payment Mandate;
 - recording an evidence event;
 - escalating to a trusted user interface.
 

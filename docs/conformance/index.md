@@ -20,7 +20,7 @@ Expected result:
 
 ```text
 AUMP v0.1 conformance v0.1.0 (spec 0.1.0)
-29/29 passed
+56/56 passed
 ```
 
 The Go runner is the primary executable. A Python parity runner is included for
@@ -45,9 +45,9 @@ contract.
 | --- | --- |
 | Schema | Valid and invalid mandates, profiles, and action evaluation payloads. |
 | Mandate | Active, inactive, expired, and malformed mandate behavior. |
-| Action | Budget, currency, authority, disclosure, confidence, and escalation decisions. |
+| Action | Total, item, shipping and interval budgets, currency, authority, recipient-scoped disclosure, confidence, and escalation decisions. |
 | Evidence | Evidence event schema, mandate matching, retention policy, and private-field leakage rejection. |
-| Bridge | MCP, A2A, and UCP/AP2 metadata boundaries. |
+| Bridge | MCP, A2A, and UCP/AP2 metadata boundaries, and the AP2 0.2 Checkout and Payment Mandate handoff check. |
 
 ## Report Formats
 

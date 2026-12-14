@@ -17,7 +17,7 @@
 
 AUMP does not replace MCP, A2A, UCP, or AP2. MCP exposes tools and context.
 A2A lets agents discover and communicate with other agents. UCP models commerce
-capabilities and checkout surfaces. AP2 carries payment mandates. AUMP defines
+capabilities and checkout surfaces. AP2 0.2 carries Checkout and Payment Mandates. AUMP defines
 the mandate an agent must obey before it calls a tool, sends an agent message,
 negotiates terms, discloses private information, commits a deal, escalates to a
 trusted user interface, or records evidence.

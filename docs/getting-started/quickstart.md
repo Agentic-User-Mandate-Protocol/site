@@ -26,7 +26,7 @@ Expected output:
 
 ```text
 AUMP v0.1 conformance v0.1.0 (spec 0.1.0)
-29/29 passed
+56/56 passed
 ```
 
 Python parity runner:

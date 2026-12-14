@@ -32,12 +32,50 @@ Example UCP metadata:
 
 ## AP2 Position
 
-AP2 handles payment mandates and payment accountability. AUMP handles the
+AP2 handles payment authorization and payment accountability. AUMP handles the
 broader representation mandate that says whether the agent may reach the AP2
 boundary at all.
 
-Payment-sensitive actions should usually require escalation unless the active
-mandate explicitly authorizes the exact payment boundary.
+Since version 0.2, AP2 uses two mandate types, each open or closed:
+
+- the **Checkout Mandate**, which the merchant verifies against its own signed
+  checkout;
+- the **Payment Mandate**, which the credential provider, network and payment
+  processor verify, bound to the same checkout.
+
+Where a store supports AP2 0.2, the payment steps hand off to it. MCP and A2A
+stay the connection layer.
+
+```text
+AUMP evaluate_action -> AP2 Checkout + Payment Mandates -> AP2 receipts -> AUMP evidence
+```
+
+| AUMP mandate | AP2 mode |
+| --- | --- |
+| `supervised`, or trusted UI required for commitments | Human Present: the user signs the closed mandates on a Trusted Surface. |
+| `delegated` without trusted UI for commitments | Human Not Present: the user signs open mandates once, and the agent signs closed mandates within their constraints. |
+
+Creating a closed Checkout or Payment Mandate is a commitment action, so it
+escalates whenever the mandate requires trusted review.
+
+### What maps to AP2 and what stays in AUMP
+
+| AUMP rule | AP2 0.2 |
+| --- | --- |
+| Per-order `max_total_minor` and `currency` | `payment.amount_range` |
+| Lifetime cap (`reset_interval: never`) | `payment.budget` with `payment.agent_recurrence` |
+| `allowed_counterparties` naming merchants | `checkout.allowed_merchants`, `payment.allowed_payees` |
+| Items resolved to merchant item IDs | `checkout.line_items` |
+| `expires_at` | `exp` on each open mandate |
+| Item and shipping caps, resetting budgets, disclosure, escalation | No AP2 0.2 counterpart: `evaluate_action` keeps checking them |
+| Excluded counterparties, categories, revocation, complete spending history | No AP2 0.2 counterpart: the AUMP runtime enforces them; the reference evaluators do not check them |
+
+AP2 verifiers fail constraint types they do not know, so AUMP never adds its
+own constraints to AP2 mandates. The conformance suite's `ap2_mandates`
+bridge check rejects AUMP claims or constraints inside AP2 mandates, and AP2
+0.1 intent or cart mandates. The full mapping, the AP2 rules the agent must
+respect and the open questions are in the
+[specification binding](https://github.com/Agentic-User-Mandate-Protocol/spec/blob/main/bindings/ucp-ap2.md).
 
 ## Namespace Rule
 
